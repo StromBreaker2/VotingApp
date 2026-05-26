@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Voting App</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand-block">
+          <div class="brand-mark">VA</div>
+          <div>
+            <p class="eyebrow">Secure Poll</p>
+            <h1>Voting App</h1>
+          </div>
+        </div>
+
+        <nav class="nav-stack" aria-label="Primary">
+          <button class="nav-item is-active" type="button" data-view="vote">Ballot</button>
+          <button class="nav-item" type="button" data-view="results">Results</button>
+          <button class="nav-item" type="button" data-view="profile">Profile</button>
+          <button class="nav-item admin-only" type="button" data-view="admin">Admin</button>
+        </nav>
+
+        <div class="session-card">
+          <p class="eyebrow">Signed in as</p>
+          <strong id="sessionName">Guest</strong>
+          <span id="sessionRole">Not connected</span>
+          <button id="logoutBtn" class="ghost-button hidden" type="button">Sign out</button>
+        </div>
+      </aside>
+
+      <main class="main-panel">
+        <section id="authView" class="auth-grid">
+          <div class="auth-copy">
+            <p class="eyebrow">Digital Ballot</p>
+            <h2>Cast, count, and manage votes from one clean workspace.</h2>
+            <p>
+              Sign in with your Aadhar number to view candidates, submit a vote once, and track live vote totals.
+            </p>
+          </div>
+
+          <div class="auth-card">
+            <div class="segmented-control" role="tablist" aria-label="Authentication mode">
+              <button class="segment is-active" type="button" data-auth-mode="login">Login</button>
+              <button class="segment" type="button" data-auth-mode="signup">Sign up</button>
+            </div>
+            <div id="authAlertRegion" class="alert hidden" role="status"></div>
+
+            <form id="loginForm" class="form-stack">
+              <label>
+                Aadhar card number
+                <input name="aadharCardNumber" inputmode="numeric" pattern="[0-9]{12}" maxlength="12" required />
+              </label>
+              <label>
+                Password
+                <input name="password" type="password" required />
+              </label>
+              <button class="primary-button" type="submit">Login</button>
+            </form>
+
+            <form id="signupForm" class="form-stack hidden">
+              <div class="two-col">
+                <label>
+                  Full name
+                  <input name="name" required />
+                </label>
+                <label>
+                  Age
+                  <input name="age" type="number" min="18" required />
+                </label>
+              </div>
+              <label>
+                Aadhar card number
+                <input name="aadharCardNumber" inputmode="numeric" pattern="[0-9]{12}" maxlength="12" required />
+              </label>
+              <label>
+                Password
+                <input name="password" type="password" minlength="6" required />
+              </label>
+              <label>
+                Address
+                <textarea name="address" rows="3" required></textarea>
+              </label>
+              <div class="two-col">
+                <label>
+                  Email
+                  <input name="email" type="email" />
+                </label>
+                <label>
+                  Mobile
+                  <input name="mobile" inputmode="tel" />
+                </label>
+              </div>
+              <label>
+                Role
+                <select name="role">
+                  <option value="voter">Voter</option>
+                  <option value="admin">Admin</option>
+                </select>
+              </label>
+              <button class="primary-button" type="submit">Create account</button>
+            </form>
+          </div>
+        </section>
+
+        <section id="appView" class="workspace hidden">
+          <header class="topbar">
+            <div>
+              <p class="eyebrow" id="viewEyebrow">Ballot</p>
+              <h2 id="viewTitle">Choose your candidate</h2>
+            </div>
+            <button id="refreshBtn" class="secondary-button" type="button">Refresh</button>
+          </header>
+
+          <div id="alertRegion" class="alert hidden" role="status"></div>
+
+          <section id="voteView" class="view-pane">
+            <div id="candidateGrid" class="candidate-grid"></div>
+          </section>
+
+          <section id="resultsView" class="view-pane hidden">
+            <div class="results-layout">
+              <div class="result-card">
+                <p class="eyebrow">Votes counted</p>
+                <strong id="totalVotes">0</strong>
+              </div>
+              <div id="resultsList" class="results-list"></div>
+            </div>
+          </section>
+
+          <section id="profileView" class="view-pane hidden">
+            <div class="profile-grid">
+              <div class="panel">
+                <h3>Profile</h3>
+                <dl id="profileDetails" class="details-list"></dl>
+              </div>
+              <form id="passwordForm" class="panel form-stack">
+                <h3>Change password</h3>
+                <label>
+                  Current password
+                  <input name="currentPassword" type="password" required />
+                </label>
+                <label>
+                  New password
+                  <input name="newPassword" type="password" minlength="6" required />
+                </label>
+                <button class="primary-button" type="submit">Update password</button>
+              </form>
+            </div>
+          </section>
+
+          <section id="adminView" class="view-pane hidden">
+            <div class="admin-layout">
+              <form id="candidateForm" class="panel form-stack">
+                <h3 id="candidateFormTitle">Add candidate</h3>
+                <input type="hidden" name="candidateId" />
+                <label>
+                  Candidate name
+                  <input name="name" required />
+                </label>
+                <label>
+                  Party
+                  <input name="party" required />
+                </label>
+                <label>
+                  Age
+                  <input name="age" type="number" min="18" required />
+                </label>
+                <div class="button-row">
+                  <button class="primary-button" type="submit">Save candidate</button>
+                  <button id="resetCandidateForm" class="ghost-button" type="button">Clear</button>
+                </div>
+              </form>
+              <div class="panel">
+                <h3>Candidates</h3>
+                <div id="adminCandidateList" class="admin-list"></div>
+              </div>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
